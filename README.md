@@ -1,16 +1,16 @@
-# KQN 幻灯片转绘
+# KQN Slide Redraw
 
-面向 Codex 的本地技能。将 NotebookLM 等工具生成的整图 PPTX、幻灯片 PDF 和截图转绘为可编辑的 PowerPoint。保留原版式和插图，按原图位置重建标题、正文、图表标签及来源。现有的 PowerPoint 原生对象可保留。
+A local Codex skill that rebuilds image-based PowerPoint decks, slide PDFs, and screenshots from NotebookLM and similar tools as editable PowerPoint files. It recreates titles, body text, chart labels, and source notes as native PowerPoint text boxes while preserving the original layout and illustrations. It also preserves existing PowerPoint objects on slides that already contain them.
 
-## 安装与使用
+## Install and use
 
-将本仓库下载或克隆为 `kqn-slide-redraw` 文件夹，放入 Codex 的个人技能目录 `~/.codex/skills/`，确认 `SKILL.md` 位于该文件夹的第一层。然后在 Codex 中上传源文件并输入以下指令。
+Clone or download this repository into your personal Codex skills directory as `~/.codex/skills/kqn-slide-redraw`. Make sure `SKILL.md` is at the root of that folder. Attach your source file in Codex and enter the following prompt.
 
-> 用 $kqn-slide-redraw 转绘这份 PPT。
+> Use $kqn-slide-redraw to rebuild this deck as an editable PowerPoint.
 
-本地脚本使用 Python、Pillow 和 python-pptx。处理 PDF 需要 PyMuPDF，修补底图需要 OpenCV 和 NumPy。基础流程在本地运行。
+The local scripts use Python, Pillow, and python-pptx. PDF extraction requires PyMuPDF. Background repair requires OpenCV and NumPy.
 
-- [技能说明](SKILL.md)
-- [脚本命令、依赖和页面规格](references/workflow.md)
+- [Skill instructions (Chinese)](SKILL.md)
+- [Script commands and slide layout format (Chinese)](references/workflow.md)
 
-默认将文字转为原生文本框。复杂插图和图表柱形可以作为原图保留。如需由数据驱动的可编辑图表，可在任务中指定原生图表重建。
+Complex illustrations and chart bars can remain part of the background image. If you need the bars to update when you change the values, ask Codex to rebuild the chart as a native PowerPoint chart.
