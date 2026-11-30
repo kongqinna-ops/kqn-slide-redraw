@@ -1,0 +1,4 @@
+interface:
+  display_name: "KQN 幻灯片转绘"
+  short_description: "保留整图幻灯片的版式与插图，将主要文字重建为可编辑的 PowerPoint 对象"
+  default_prompt: "用 $kqn-slide-redraw 将这份图片型幻灯片转绘为可编辑的 PPTX。"
